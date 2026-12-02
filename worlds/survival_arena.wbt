@@ -1,0 +1,3189 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/rocks/protos/Rock.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.5793481421863306 0.5777210548994255 0.5749731409997706 2.1004753901739246
+  position -0.252222765872814 0.026121580274923954 3.2347358787590883
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 1.5 1.5
+  floorTileSize 1.5 1.5
+  floorAppearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "textures/floor2.jpg"
+      ]
+    }
+    roughness 1
+    metalness 0
+  }
+}
+E-puck {
+  name "survivor"
+  controller "survival_controller"
+  supervisor TRUE
+  turretSlot [
+    GPS {
+    }
+    Compass {
+    }
+    Camera {
+      translation 0.045 0 0
+      rotation 0 1 0 1.5708
+      name "ground_camera"
+      width 8
+      height 8
+      near 0.005
+    }
+  ]
+}
+Solid {
+  translation -0.45 -0.4 0
+  children [
+    DEF BARK Pose {
+      translation 0 0 0.03
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.45 0.28 0.12
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.06
+            radius 0.05
+          }
+        }
+      ]
+    }
+    DEF TOP_RINGS Pose {
+      translation 0 0 0.0605
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.82 0.62 0.38
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.001
+            radius 0.044
+          }
+        }
+      ]
+    }
+  ]
+  name "tree stump"
+  boundingObject Pose {
+    translation 0 0 0.03
+    children [
+      Cylinder {
+        height 0.06
+        radius 0.05
+      }
+    ]
+  }
+}
+Rock {
+  translation 0.19 0.21 0
+  scale 1.5
+}
+Solid {
+  translation 0.55 0.55 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.45 0.65
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.16 0.12 0.002
+      }
+    }
+  ]
+  name "nest"
+}
+Solid {
+  translation -0.62 0.62 0
+  children [
+    DEF TRUNK Pose {
+      translation 0 0 0.05
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.4 0.25 0.1
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.1
+            radius 0.015
+          }
+        }
+      ]
+    }
+    DEF LEAVES Pose {
+      translation 0 0 0.13
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.1 0.45 0.15
+            roughness 1
+            metalness 0
+          }
+          geometry Sphere {
+            radius 0.07
+            subdivision 2
+          }
+        }
+      ]
+    }
+    DEF APPLE1 Pose {
+      translation 0.04 0.03 0.175
+      children [
+        DEF APPLE Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.1 0.1
+            roughness 0.6
+            metalness 0
+          }
+          geometry Sphere {
+            radius 0.012
+          }
+        }
+      ]
+    }
+    DEF APPLE2 Pose {
+      translation -0.045 0.03 0.165
+      children [
+        USE APPLE
+      ]
+    }
+    DEF APPLE3 Pose {
+      translation 0.02 -0.05 0.165
+      children [
+        USE APPLE
+      ]
+    }
+    DEF APPLE4 Pose {
+      translation -0.02 -0.025 0.19
+      children [
+        USE APPLE
+      ]
+    }
+  ]
+  name "apple tree"
+  boundingObject Pose {
+    translation 0 0 0.05
+    children [
+      Cylinder {
+        height 0.1
+        radius 0.02
+      }
+    ]
+  }
+}
+Solid {
+  children [
+    Pose {
+      translation 0.487 -0.501 0.002
+      rotation 0 0 1 0.32
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.65 0.63 0.6
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.011
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.478 -0.441 0.002
+      rotation 0 0 1 1.17
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.65 0.63 0.6
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.012
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.465 -0.38 0.002
+      rotation 0 0 1 1.77
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.53
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.012
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.402 -0.353 0.002
+      rotation 0 0 1 2.14
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.72 0.7 0.66
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.013
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.367 -0.309 0.002
+      rotation 0 0 1 1.46
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.45 0.45 0.44
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.012
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.319 -0.276 0.002
+      rotation 0 0 1 0.94
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.45 0.45 0.44
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.015
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.263 -0.261 0.002
+      rotation 0 0 1 0.26
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.65 0.63 0.6
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.014
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.202 -0.253 0.002
+      rotation 0 0 1 2.75
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.72 0.7 0.66
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.011
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.143 -0.268 0.002
+      rotation 0 0 1 1.91
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.45 0.45 0.44
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.013
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.09 -0.299 0.002
+      rotation 0 0 1 1.31
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.48 0.45
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.009
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.052 -0.346 0.002
+      rotation 0 0 1 2.93
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.65 0.63 0.6
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.014
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.029 -0.4 0.002
+      rotation 0 0 1 2.4
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.53
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.012
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.002 -0.45 0.002
+      rotation 0 0 1 1.07
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.45 0.45 0.44
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.012
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.012 -0.51 0.002
+      rotation 0 0 1 1.82
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.72 0.7 0.66
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.011
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.569 0.002
+      rotation 0 0 1 2.97
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.53
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.012
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.009 -0.633 0.002
+      rotation 0 0 1 0.19
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.55 0.53
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.012
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.045 -0.687 0.002
+      rotation 0 0 1 3.12
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.48 0.45
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.013
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.223 -0.711 0.002
+      rotation 0 0 1 2.25
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.45 0.45 0.44
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.014
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.274 -0.709 0.002
+      rotation 0 0 1 0.07
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.45 0.45 0.44
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.014
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.332 -0.713 0.002
+      rotation 0 0 1 1.92
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.65 0.63 0.6
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.012
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.4 -0.71 0.002
+      rotation 0 0 1 2.41
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.65 0.63 0.6
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.012
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.465 -0.679 0.002
+      rotation 0 0 1 1.25
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.65 0.63 0.6
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.01
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.473 -0.606 0.002
+      rotation 0 0 1 0.25
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.72 0.7 0.66
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.015
+            subdivision 7
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.496 -0.547 0.002
+      rotation 0 0 1 0.87
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.48 0.45
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.012
+            subdivision 7
+          }
+        }
+      ]
+    }
+  ]
+  name "pond pebbles"
+}
+Solid {
+  children [
+    Pose {
+      translation -0.665 -0.645 0.0015
+      rotation 0 0 1 0.33
+      children [
+        Shape {
+          appearance DEF PETAL_0 PBRAppearance {
+            baseColor 0.97 0.55 0.15
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_0
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_0
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_0
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_0
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_0
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.646 -0.65 0.0015
+      rotation 0 0 1 1.15
+      children [
+        Shape {
+          appearance DEF PETAL_1 PBRAppearance {
+            baseColor 0.95 0.55 0.72
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_1
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_1
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_1
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_1
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_1
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.664 -0.663 0.0015
+      rotation 0 0 1 0.79
+      children [
+        Shape {
+          appearance DEF PETAL_2 PBRAppearance {
+            baseColor 0.97 0.82 0.2
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_2
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_2
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_2
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_2
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_2
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.674 -0.617 0.0015
+      rotation 0 0 1 0.32
+      children [
+        Shape {
+          appearance DEF PETAL_3 PBRAppearance {
+            baseColor 0.97 0.82 0.2
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_3
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_3
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_3
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_3
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_3
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.675 -0.646 0.0015
+      rotation 0 0 1 0.73
+      children [
+        Shape {
+          appearance DEF PETAL_4 PBRAppearance {
+            baseColor 0.97 0.97 0.93
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_4
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_4
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_4
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_4
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_4
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0.647 -0.186 0.0015
+      rotation 0 0 1 1.14
+      children [
+        Shape {
+          appearance DEF PETAL_5 PBRAppearance {
+            baseColor 0.97 0.55 0.15
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_5
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_5
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_5
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_5
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_5
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0.671 -0.143 0.0015
+      rotation 0 0 1 1.08
+      children [
+        Shape {
+          appearance DEF PETAL_6 PBRAppearance {
+            baseColor 0.95 0.55 0.72
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_6
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_6
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_6
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_6
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_6
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0.68 -0.134 0.0015
+      rotation 0 0 1 0.47
+      children [
+        Shape {
+          appearance DEF PETAL_7 PBRAppearance {
+            baseColor 0.97 0.55 0.15
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_7
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_7
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_7
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_7
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_7
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0.653 -0.188 0.0015
+      rotation 0 0 1 0.07
+      children [
+        Shape {
+          appearance DEF PETAL_8 PBRAppearance {
+            baseColor 0.95 0.55 0.72
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_8
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_8
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_8
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_8
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_8
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0.63 -0.18 0.0015
+      rotation 0 0 1 0.13
+      children [
+        Shape {
+          appearance DEF PETAL_9 PBRAppearance {
+            baseColor 0.97 0.82 0.2
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_9
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_9
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_9
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_9
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_9
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.663 -0.148 0.0015
+      rotation 0 0 1 0.18
+      children [
+        Shape {
+          appearance DEF PETAL_10 PBRAppearance {
+            baseColor 0.97 0.55 0.15
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_10
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_10
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_10
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_10
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_10
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.698 -0.13 0.0015
+      rotation 0 0 1 0.08
+      children [
+        Shape {
+          appearance DEF PETAL_11 PBRAppearance {
+            baseColor 0.9 0.2 0.25
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_11
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_11
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_11
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_11
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_11
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.69 -0.129 0.0015
+      rotation 0 0 1 1.15
+      children [
+        Shape {
+          appearance DEF PETAL_12 PBRAppearance {
+            baseColor 0.97 0.97 0.93
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_12
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_12
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_12
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_12
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_12
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.663 -0.122 0.0015
+      rotation 0 0 1 1.02
+      children [
+        Shape {
+          appearance DEF PETAL_13 PBRAppearance {
+            baseColor 0.9 0.2 0.25
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_13
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_13
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_13
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_13
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_13
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.635 -0.122 0.0015
+      rotation 0 0 1 0.37
+      children [
+        Shape {
+          appearance DEF PETAL_14 PBRAppearance {
+            baseColor 0.95 0.55 0.72
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_14
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_14
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_14
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_14
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_14
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0.635 0.317 0.0015
+      rotation 0 0 1 0.57
+      children [
+        Shape {
+          appearance DEF PETAL_15 PBRAppearance {
+            baseColor 0.97 0.97 0.93
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_15
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_15
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_15
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_15
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_15
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0.673 0.301 0.0015
+      rotation 0 0 1 1.14
+      children [
+        Shape {
+          appearance DEF PETAL_16 PBRAppearance {
+            baseColor 0.97 0.82 0.2
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_16
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_16
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_16
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_16
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_16
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0.662 0.275 0.0015
+      rotation 0 0 1 1.1
+      children [
+        Shape {
+          appearance DEF PETAL_17 PBRAppearance {
+            baseColor 0.97 0.55 0.15
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_17
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_17
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_17
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_17
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_17
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0.678 0.286 0.0015
+      rotation 0 0 1 0.84
+      children [
+        Shape {
+          appearance DEF PETAL_18 PBRAppearance {
+            baseColor 0.9 0.2 0.25
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_18
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_18
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_18
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_18
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_18
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0.643 0.291 0.0015
+      rotation 0 0 1 0.43
+      children [
+        Shape {
+          appearance DEF PETAL_19 PBRAppearance {
+            baseColor 0.97 0.82 0.2
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_19
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_19
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_19
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_19
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_19
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.119 -0.657 0.0015
+      rotation 0 0 1 0.4
+      children [
+        Shape {
+          appearance DEF PETAL_20 PBRAppearance {
+            baseColor 0.97 0.55 0.15
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_20
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_20
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_20
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_20
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_20
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.119 -0.638 0.0015
+      rotation 0 0 1 0.97
+      children [
+        Shape {
+          appearance DEF PETAL_21 PBRAppearance {
+            baseColor 0.97 0.82 0.2
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_21
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_21
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_21
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_21
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_21
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.078 -0.643 0.0015
+      rotation 0 0 1 0.24
+      children [
+        Shape {
+          appearance DEF PETAL_22 PBRAppearance {
+            baseColor 0.97 0.82 0.2
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_22
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_22
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_22
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_22
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_22
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.101 -0.644 0.0015
+      rotation 0 0 1 0.95
+      children [
+        Shape {
+          appearance DEF PETAL_23 PBRAppearance {
+            baseColor 0.9 0.2 0.25
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_23
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_23
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_23
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_23
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_23
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation -0.102 -0.681 0.0015
+      rotation 0 0 1 1.15
+      children [
+        Shape {
+          appearance DEF PETAL_24 PBRAppearance {
+            baseColor 0.97 0.55 0.15
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.0001
+          }
+        }
+        Pose {
+          translation 0.0075 0 0
+          children [
+            Shape {
+              appearance USE PETAL_24
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_24
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_24
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.0061 -0.0044 0
+          children [
+            Shape {
+              appearance USE PETAL_24
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.0023 -0.0071 0
+          children [
+            Shape {
+              appearance USE PETAL_24
+              geometry Cylinder {
+                height 0.002
+                radius 0.0055
+                subdivision 8
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.0012
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.75 0.1
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.002
+                radius 0.004
+                subdivision 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  name "flower patches"
+}
+Solid {
+  translation 0.55 0.55 0
+  children [
+    DEF HEADBOARD Pose {
+      translation 0 0.125 0.022
+      children [
+        Shape {
+          appearance DEF WOOD PBRAppearance {
+            baseColor 0.48 0.3 0.15
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box {
+            size 0.17 0.012 0.044
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.088 0.125 0.026
+      children [
+        Shape {
+          appearance USE WOOD
+          geometry Cylinder {
+            height 0.052
+            radius 0.009
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.088 0.125 0.026
+      children [
+        Shape {
+          appearance USE WOOD
+          geometry Cylinder {
+            height 0.052
+            radius 0.009
+          }
+        }
+      ]
+    }
+    DEF PILLOW Pose {
+      translation 0 0.042 0.004
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.98 0.97 0.95
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.1 0.028 0.006
+          }
+        }
+      ]
+    }
+    DEF BLANKET Pose {
+      translation 0 -0.035 0.0025
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.8 0.3 0.5
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.16 0.05 0.003
+          }
+        }
+      ]
+    }
+  ]
+  name "bed frame"
+}
