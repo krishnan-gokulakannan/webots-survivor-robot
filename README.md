@@ -36,9 +36,31 @@ The five **extra** layers are added on top. Every moving extra layer has a *stan
 
 ## 📐 Design
 
-| System block diagram | State diagram (FSM) |
+### Subsumption architecture
+![Subsumption architecture](media/diagrams/subsumption_architecture.png)
+
+### State diagram (FSM)
+![State diagram](media/diagrams/state_diagram_fsm.png)
+
+### System block diagram
+![System block diagram](media/diagrams/system_block_diagram.png)
+
+### Control loop and arbitration
+![Arbitration flowchart](media/diagrams/arbitration_flowchart.png)
+
+### Behaviour flowcharts
+
+| Avoid Obstacles | Eat / Drink |
 |---|---|
-| ![System](media/system_block_diagram.png) | ![FSM](media/state_diagram.png) |
+| ![](media/diagrams/avoid_flowchart.png) | ![](media/diagrams/eat_drink_flowchart.png) |
+| **Search Food / Water** | **Colour classification** |
+| ![](media/diagrams/search_flowchart.png) | ![](media/diagrams/colour_classification.png) |
+
+### Emergency Wake-Up inhibiting Sleep
+![Emergency inhibition sequence](media/diagrams/emergency_inhibition_sequence.png)
+
+### e-puck sensors
+<img src="media/diagrams/epuck_sensors.png" width="500">
 
 ## 🎬 Screenshots
 
@@ -69,6 +91,10 @@ media/                        # demo video, GIF, diagrams, screenshots
 
 ## 🔧 Possible improvement
 Replacing the fixed priority between drives with **motivation-based arbitration** (the most urgent drive wins, with hysteresis) reduced the time spent with a critical drive by about **95%** in simulation tests, at the cost of a more "restless" robot.
+
+| Mean of 12 runs | Most urgent drive over time |
+|---|---|
+| ![](media/diagrams/improvement_results.png) | ![](media/diagrams/improvement_drive_trace.png) |
 
 ## 📚 References
 - R. A. Brooks, "A robust layered control system for a mobile robot", *IEEE Journal of Robotics and Automation*, 1986.
